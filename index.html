@@ -14,17 +14,19 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Overpass:wght@700;800&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Overpass;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/overpass-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Overpass;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/overpass-latin-800-normal.woff2) format("woff2")}
 /* VOICE everyday work tool: calm, direct, built for frontline staff on a phone
    IDEA a transit route map: the most common needs are stops on a line
    PICTURE a bold route line with eight stops and a small bus that rides to the one you point at
    COLOUR white ground, SETD handbook navy as the full-width band, route blue, amber only for urgent stops
    TYPE Overpass (highway-sign lettering) for headings + Inter, the handbook's text face
    LAYOUT navy band with title and search; route line full width beneath; answers below. Phone: route turns vertical */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1622);--ink:light-dark(#0d1b2a,#e8eef4);--muted:light-dark(#4b5b6c,#a8b6c5);--navy:light-dark(#0e2a47,#0a1f36);--blue:light-dark(#1f5f8b,#7db4dc);--amber:#e3a33b;--line:light-dark(#d8e0e8,#24364a);--tint:light-dark(#f1f5f9,#112236);--warm:light-dark(#fdf3e1,#2b2112);--warmink:light-dark(#6b4500,#f3cf8f);--mark:light-dark(#fde6b3,#5a4310)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1622);--ink:light-dark(#0d1b2a,#e8eef4);--muted:light-dark(#4b5b6c,#a8b6c5);--navy:light-dark(#0e2a47,#0a1f36);--blue:light-dark(#1f5f8b,#7db4dc);--amber:#e3a33b;--line:light-dark(#d8e0e8,#24364a);--tint:light-dark(#f1f5f9,#112236);--warm:light-dark(#fdf3e1,#2b2112);--warmink:light-dark(#6b4500,#f3cf8f);--mark:light-dark(#fde6b3,#5a4310);--focus:light-dark(#0b57d0,#ffcc66);--ctl:light-dark(#6b7b8c,#8a9bad)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -32,7 +34,9 @@ html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 a{color:var(--blue);text-underline-offset:3px}
 h1,h2,h3{font-family:Overpass,Inter,system-ui,sans-serif;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
-:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:4px}
+:focus-visible{outline:3px solid var(--focus)!important;outline-offset:2px!important;border-radius:4px}
+.top :focus-visible,footer :focus-visible,.alert :focus-visible{outline-color:#ffcc66!important}
+[tabindex="-1"]:focus,[tabindex="-1"]:focus-visible{outline:none!important}
 .wrap{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:absolute;left:-999px;top:8px;background:var(--amber);color:#111;padding:8px 12px;z-index:9;border-radius:6px}
@@ -41,12 +45,12 @@ h1,h2,h3{font-family:Overpass,Inter,system-ui,sans-serif;line-height:1.08;letter
 .org{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;font-size:14px;color:#c9d6e3;margin-bottom:clamp(16px,2.5vw,28px)}
 .org b{color:#fff;font-weight:600}
 .org a{color:#fff}
-.top h1{font-size:clamp(34px,5vw,52px);font-weight:800;color:#fff}
-.top h1 button{all:unset;cursor:pointer}
+.sitename{font-family:Overpass,Inter,system-ui,sans-serif;line-height:1.08;letter-spacing:-.01em;margin:0;font-size:clamp(34px,5vw,52px);font-weight:800;color:#fff}
+.sitename button{all:unset;cursor:pointer}
 .lead{margin:10px 0 22px;font-size:clamp(16px,1.6vw,18px);color:#dbe5ee;max-width:46ch}
 .search{display:flex;gap:8px;max-width:760px}
 .search input{flex:1;font:inherit;font-size:17px;padding:14px 16px;border-radius:10px;border:2px solid transparent;background:#fff;color:#0d1b2a;min-height:52px}
-.search input:focus{border-color:var(--amber);outline:none}
+.search input:focus-visible{outline:3px solid #ffcc66;outline-offset:2px}
 .search button{font:inherit;font-weight:700;padding:0 22px;border-radius:10px;border:0;background:var(--amber);color:#1b1200;cursor:pointer;min-height:52px}
 .try{margin-top:12px;font-size:14px;color:#c9d6e3;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
 .try button{all:unset;cursor:pointer;color:#fff;border-bottom:1px solid #6f8aa6;padding:2px 0}
@@ -97,6 +101,9 @@ aside ul{list-style:none;padding:0;margin:0}
 aside li{padding:7px 0;border-top:1px solid var(--line)}
 aside li:first-child{border-top:0;padding-top:0}
 .pg{color:var(--muted);font-size:13px;white-space:nowrap}
+.hint{color:var(--muted);font-size:14px}
+.badge{display:inline-block;font:700 12px/1.2 Inter,system-ui,sans-serif;letter-spacing:.01em;background:var(--amber);color:#1b1200;border-radius:6px;padding:3px 7px;margin-right:8px;vertical-align:3px}
+h1.rtitle{font-size:clamp(24px,3vw,30px);font-weight:800;margin:0 0 16px}
 .scroll{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:10px}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th{background:var(--navy);color:#fff;text-align:left;font-weight:600;font-size:14px;padding:9px 12px;vertical-align:bottom}
@@ -144,17 +151,17 @@ mark{background:var(--mark);color:inherit;padding:0 1px;border-radius:2px}
 .callout{background:var(--warm);color:var(--warmink);border-radius:10px;padding:14px 16px;margin:12px 0}
 .meta{color:var(--muted);font-size:14px;margin:-4px 0 18px;display:flex;flex-wrap:wrap;gap:4px 16px}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:30px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--ctl);background:var(--bg);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
 .btn:hover{border-color:var(--blue)}
 footer{background:var(--navy);color:#c9d6e3;font-size:14px;padding-block:28px}
 footer p{margin:0 0 8px;max-width:82ch}
 footer b{color:#fff}
 footer a{color:#fff}
 .installbtn{all:unset;cursor:pointer;color:#1b1200;background:var(--amber);font-weight:700;font-size:14px;padding:6px 12px;border-radius:8px}
-.installbtn:focus-visible{outline:3px solid #fff}
+.installbtn:focus-visible{outline-color:#fff!important}
 .install{background:var(--tint);border-bottom:1px solid var(--line)}
 .install .wrap{padding-block:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 28px}
-.install h2{font-size:20px;margin-bottom:6px}
+.install h3{font-size:20px;margin:0 0 6px}
 .install ol{margin:0;padding-left:20px}
 .install li{margin-bottom:4px}
 .install .x{justify-self:start;align-self:start}
@@ -175,7 +182,7 @@ table{font-size:14px}
 .stack thead{display:none}
 .stack tr{display:grid;padding:8px 0;border-top:1px solid var(--line)}
 .stack td{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;border:0;padding:3px 12px;background:none!important}
-.stack td::before{content:attr(data-l);font-weight:600;color:var(--muted);font-size:13px}
+.stack td::before{content:attr(data-l);content:attr(data-l) / "";font-weight:600;color:var(--muted);font-size:13px}
 .stack td:first-child{font-size:15px}
 .stack td:empty{display:none}
 }
@@ -183,11 +190,11 @@ table{font-size:14px}
 </style>
 </head>
 <body>
-<a class="skip" href="#view">Skip to answers</a>
+<a class="skip" href="#view">Skip to main content</a>
 <header class="top">
   <div class="wrap">
-    <div class="org"><span><b>Sunset Empire Transportation District</b> · The Bus</span><span>Employee Handbook, October 2026 · <a href="SETD-Employee-Handbook.pdf" target="_blank" rel="noopener">Full handbook (PDF)</a> <button type="button" class="installbtn" id="installBtn" hidden>Add to my phone</button></span></div>
-    <h1><button type="button" id="homeBtn">Employee Help Center</button></h1>
+    <div class="org"><span><b>Sunset Empire Transportation District</b> · The Bus</span><span>Employee Handbook, October 2026 · <a href="SETD-Employee-Handbook.pdf" target="_blank" rel="noopener">Full handbook (PDF)<span class="sr">, opens in a new tab</span></a> <button type="button" class="installbtn" id="installBtn" hidden aria-expanded="false" aria-controls="installPanel">Add to my phone</button></span></div>
+    <p class="sitename"><button type="button" id="homeBtn" aria-label="Employee Help Center, home">Employee Help Center</button></p>
     <p class="lead">Ask a question in your own words. You'll get the answer, exactly what to do, and where it is in the handbook.</p>
     <form class="search" role="search" id="searchForm">
       <label class="sr" for="q">Search the employee handbook</label>
@@ -197,14 +204,15 @@ table{font-size:14px}
     <div class="try"><span>Try:</span><button type="button">my grandma passed away</button><button type="button">can I swap shifts</button><button type="button">random drug test</button><button type="button">when do benefits start</button></div>
   </div>
 </header>
-<section class="install" id="installPanel" hidden aria-labelledby="installTitle">
+<section class="install" id="installPanel" hidden aria-labelledby="installTitle" tabindex="-1">
   <div class="wrap">
-    <div><h2 id="installTitle">iPhone</h2><ol><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (square with an up arrow). On newer iPhones it may be under the <b>•••</b> menu.</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol></div>
-    <div><h2>Android</h2><ol><li>Open this page in <b>Chrome</b>.</li><li>Tap the <b>⋮</b> menu.</li><li>Tap <b>Add to Home screen</b> or <b>Install app</b>.</li></ol></div>
-    <div><h2>What you get</h2><p style="margin:0 0 10px">A <b>SETD Help</b> icon on your home screen. It opens like an app and works without signal once opened.</p><button type="button" class="btn x" id="installClose">Close</button></div>
+    <h2 id="installTitle" class="sr">Add the Help Center to your phone</h2>
+    <div><h3>iPhone</h3><ol><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (square with an up arrow). On newer iPhones it may be under the <b>•••</b> menu.</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol></div>
+    <div><h3>Android</h3><ol><li>Open this page in <b>Chrome</b>.</li><li>Tap the <b>⋮</b> menu.</li><li>Tap <b>Add to Home screen</b> or <b>Install app</b>.</li></ol></div>
+    <div><h3>What you get</h3><p style="margin:0 0 10px">A <b>SETD Help</b> icon on your home screen. It opens like an app and works without signal once opened.</p><button type="button" class="btn x" id="installClose">Close</button></div>
   </div>
 </section>
-<div class="alert" role="note"><div class="wrap"><span><b>Emergency?</b> Call 911 first.</span><span>Hurt at work or in an accident? <a href="#g-hurt-at-work">Tell your supervisor right away</a>.</span><span>Free, confidential help: EAP 800-433-2320.</span></div></div>
+<aside class="alert" aria-label="Emergency and support information"><div class="wrap"><span><b>Emergency?</b> Call 911 first.</span><span>Hurt at work or in an accident? <a href="#g-hurt-at-work">Tell your supervisor right away</a>.</span><span>Free, confidential help: EAP 800-433-2320.</span></div></aside>
 <section class="routeband" aria-labelledby="stopsTitle">
   <div class="wrap">
     <div class="routehead"><h2 id="stopsTitle">Most-asked stops</h2><p>70 answers, every handbook section, one search.</p></div>
@@ -214,9 +222,11 @@ table{font-size:14px}
   </div>
 </section>
 <main id="view" class="wrap" tabindex="-1"><p class="status">Loading the handbook…</p></main>
+<div id="live" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
 <footer>
   <div class="wrap">
     <p><b>About these answers.</b> This help center is based on the SETD Employee Handbook (October 2026), which summarizes the SETD Personnel Policies (Board Resolution 2024-02). It is not a contract of employment. When something here differs from the law, the ATU Local 757 collective bargaining agreement, a benefit plan document, the Drug and Alcohol Testing Policy, or the Personnel Policies, those documents control.</p>
+    <p><b>Accessibility.</b> SETD wants this help center to work for everyone. If any part of it doesn't work with your device or assistive technology, or you need the handbook in large print or another accessible format, contact Human Resources and we'll provide it.</p>
     <p id="hrLine"><b>Questions?</b> Contact Human Resources, 900 Marine Drive, Astoria, OR 97103.</p>
   </div>
 </footer>
@@ -242,7 +252,9 @@ const SYN = {pto:["vacation"],vacay:["vacation"],holiday:["holidays"],quit:["res
 const STOP = new Set("a an the i im me my mine we our you your to of in on at for from by with and or but if is am are was were be been being do does did have has had can could should would will shall may might must what whats when where who whom why how which that this these those it its there their them they he she his her about into than then so just get got need needs want like also any some please tell know find help question much many ok setd sunset empire cant dont wont isnt come coming today tomorrow yesterday going go ive really still away".split(" "));
 // ---------------------------------------------------------------------------
 const $ = s => document.querySelector(s);
-const view = $("#view"), qIn = $("#q"), route = $("#route");
+const view = $("#view"), qIn = $("#q"), route = $("#route"), routeBand = document.querySelector(".routeband"), live = $("#live");
+let liveT;
+const announce = msg => { clearTimeout(liveT); live.textContent = ""; liveT = setTimeout(() => { live.textContent = msg; }, 250); };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm = s => String(s).toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9$]+/g, " ").trim();
 const stem = w => {if (/^\d/.test(w)) return w; let x = w;
@@ -256,7 +268,7 @@ const toks = s => norm(s).split(" ").filter(Boolean).map(stem);
 const sid2hash = id => "s-" + id.toLowerCase().replace(/\./g, "-");
 const runs = r => (r || []).map(([t, b]) => b ? "<strong>" + esc(t) + "</strong>" : esc(t)).join("");
 const runsTxt = r => (r || []).map(x => x[0]).join("");
-const pdfLink = (p, label) => `<a href="${PDF}#page=${p}" target="_blank" rel="noopener">${esc(label || "Handbook page " + p)}</a>`;
+const pdfLink = (p, label) => `<a href="${PDF}#page=${p}" target="_blank" rel="noopener">${esc(label || "Handbook page " + p + " (PDF)")}<span class="sr">, opens in a new tab</span></a>`;
 let G = [], CATS = [], S = [], SBY = {}, GBY = {}, idx = null;
 
 const mq = (a, b) => {
@@ -279,9 +291,9 @@ const lev = (a, b, max) => {
 };
 
 function tableHTML(t) {
-  const head = t.header.map(h => `<th scope="col">${esc(h)}</th>`).join("");
-  const body = t.rows.map(r => "<tr>" + r.map((c, i) => `<td data-l="${esc(t.header[i] || "")}">${esc(c)}</td>`).join("") + "</tr>").join("");
-  return `<div class="scroll"><table${t.header.length > 2 ? ' class="stack"' : ""}><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+  const head = t.header.map(h => `<th scope="col" role="columnheader">${esc(h)}</th>`).join("");
+  const body = t.rows.map(r => '<tr role="row">' + r.map((c, i) => `<td role="cell" data-l="${esc(t.header[i] || "")}">${esc(c)}</td>`).join("") + "</tr>").join("");
+  return `<div class="scroll" role="region" aria-label="Table: ${esc(t.header.join(", "))}" tabindex="0"><table role="table"${t.header.length > 2 ? ' class="stack"' : ""}><thead role="rowgroup"><tr role="row">${head}</tr></thead><tbody role="rowgroup">${body}</tbody></table></div>`;
 }
 const tablesOf = id => (SBY[id] ? SBY[id].blocks.filter(b => b.type === "table") : []);
 
@@ -403,18 +415,19 @@ const secLabel = s => (s.id.startsWith("App-") ? s.title : s.id + " " + s.title)
 function homeView() {
   const cats = CATS.map(([k, name]) => {
     const list = G.filter(g => g.cat === k).map(g => `<li>${guideLink(g)}</li>`).join("");
-    return `<section class="cat ${k}" aria-label="${esc(name)}"><h3>${esc(name)}</h3><ul>${list}</ul></section>`;
+    return `<section class="cat ${k}" aria-label="${esc(name)}"><h3>${esc(name)}</h3><ul role="list">${list}</ul></section>`;
   }).join("");
   const qr = SBY["App-A"] ? tablesOf("App-A") : [];
   const chap = CHAPTERS.slice(1).map((name, i) => {
     const n = i + 1;
     const secs = S.filter(s => s.chapter === n).map(s => `<li><a href="#${sid2hash(s.id)}">${esc(secLabel(s))}</a> <span class="pg">p. ${s.page}</span></li>`).join("");
-    return `<details class="ch"><summary><span class="chn">${n < 16 ? n : "A–H"}</span>${esc(name)}</summary><ul>${secs}</ul></details>`;
+    return `<details class="ch"><summary><span class="chn" aria-hidden="true">${n < 16 ? n : "A–H"}</span><span class="sr">${n < 16 ? "Chapter " + n + ": " : "Appendices A to H: "}</span>${esc(name)}</summary><ul role="list">${secs}</ul></details>`;
   }).join("");
   view.innerHTML = `
-    <div class="sechead"><h2>Answers by topic</h2><span class="pg">Each answer links to the handbook section it comes from.</span></div>
+    <h1 class="sr" tabindex="-1">SETD Employee Help Center</h1>
+    <div class="sechead"><h2>Answers by topic</h2><span class="hint">Each answer links to the handbook section it comes from.</span></div>
     <div class="grid">${cats}</div>
-    <div class="sechead"><h2>Key numbers and contacts</h2><span class="pg">From Appendix A: Quick Reference</span></div>
+    <div class="sechead"><h2>Key numbers and contacts</h2><span class="hint">From Appendix A: Quick Reference</span></div>
     <div class="two"><div>${qr[0] ? tableHTML(qr[0]) : ""}</div><div>${qr[1] ? tableHTML(qr[1]) : ""}</div></div>
     <div class="sechead"><h2>Read the handbook</h2>${pdfLink(1, "Open the full handbook (PDF)")}</div>
     <div>${chap}</div>`;
@@ -423,11 +436,13 @@ function homeView() {
 function resultsView(raw) {
   const r = search(raw);
   if (!r) { homeView(); return; }
-  const g = r.guides.map(x => `<a class="hit${x.urgent ? " urgent" : ""}" href="#g-${x.id}"><h3>${esc(x.q)}</h3><p>${esc(x.a)}</p></a>`).join("");
+  const g = r.guides.map(x => `<a class="hit${x.urgent ? " urgent" : ""}" href="#g-${x.id}"><h3>${x.urgent ? '<span class="badge">Urgent</span>' : ""}${esc(x.q)}</h3><p>${esc(x.a)}</p></a>`).join("");
   const s = r.sections.map(x => `<div class="shit"><a href="#${sid2hash(x.id)}">${esc(secLabel(x))}</a> <span class="pg">p. ${x.page}</span><p>${snippet(x, r.groups)}</p></div>`).join("");
   const none = !r.guides.length && !r.sections.length;
-  view.innerHTML = `<p class="status" role="status">${none ? "No match for" : "Results for"} “${esc(raw)}”</p>` + (none
-    ? `<div class="answer">Try fewer or different words, like “vacation”, “injury”, or “overtime”. Or browse the topics below, or ask Human Resources.</div><div class="grid">${CATS.map(([k, n]) => `<section class="cat ${k}"><h3>${esc(n)}</h3><ul>${G.filter(x => x.cat === k).slice(0, 4).map(x => `<li>${guideLink(x)}</li>`).join("")}</ul></section>`).join("")}</div>`
+  announce(none ? `No results for ${raw}.` : `${r.guides.length} answer${r.guides.length === 1 ? "" : "s"} and ${r.sections.length} handbook section${r.sections.length === 1 ? "" : "s"} found for ${raw}.`);
+  document.title = `Results for ${raw} – SETD Employee Help Center`;
+  view.innerHTML = `<h1 class="rtitle" tabindex="-1">${none ? "No match for" : "Results for"} “${esc(raw)}”</h1>` + (none
+    ? `<div class="answer">Try fewer or different words, like “vacation”, “injury”, or “overtime”. Or browse the topics below, or ask Human Resources.</div><div class="grid">${CATS.map(([k, n]) => `<section class="cat ${k}"><h3>${esc(n)}</h3><ul role="list">${G.filter(x => x.cat === k).slice(0, 4).map(x => `<li>${guideLink(x)}</li>`).join("")}</ul></section>`).join("")}</div>`
     : `<div class="res"><section aria-label="Answers"><h2 class="h" style="margin-top:0">Answers</h2>${g || `<p class="status">No ready-made answer. See the handbook sections.</p>`}</section><section aria-label="Handbook sections"><h2 class="h" style="margin-top:0">In the handbook</h2>${s || `<p class="status">No other sections matched.</p>`}</section></div>`);
 }
 
@@ -440,19 +455,19 @@ function guideView(g) {
   const cat = (CATS.find(c => c[0] === g.cat) || ["", ""])[1];
   const contactExtra = (HR.phone ? `<br>HR phone: ${esc(HR.phone)}` : "") + (HR.email ? `<br>HR email: ${esc(HR.email)}` : "");
   view.innerHTML = crumbs(`<span class="pg">${esc(cat)}</span>`) + `
-    <h1 class="title" tabindex="-1">${esc(g.q)}</h1>
+    <h1 class="title" tabindex="-1">${g.urgent ? '<span class="badge">Urgent</span>' : ""}${esc(g.q)}</h1>
     <p class="answer${g.urgent ? " urgentbox" : ""}">${esc(g.a)}</p>
     ${g.atu ? `<p class="atu"><b>If you're represented by ATU Local 757</b>${esc(g.atu)}</p>` : ""}
     <div class="cols"><div>
-      ${g.steps.length ? `<h2 class="h">What to do</h2><ol class="steps">${g.steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}
+      ${g.steps.length ? `<h2 class="h">What to do</h2><ol class="steps" role="list">${g.steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}
       ${g.facts.length ? `<h2 class="h">Good to know</h2><ul class="facts">${g.facts.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
       ${g.extra_note ? `<p class="note">${esc(g.extra_note)}</p>` : ""}
       ${g.crisis ? `<p class="crisis"><strong>In crisis or thinking about suicide?</strong> Call or text 988 (Suicide and Crisis Lifeline), any time. In an emergency, call 911.</p>` : ""}
       ${tabs ? `<h2 class="h">From the handbook tables</h2>${tabs}` : ""}
     </div><aside>
       <div class="card"><h2>Who to contact</h2><p style="margin:0">${esc(g.contact || "Human Resources.")}${contactExtra}</p></div>
-      <div class="card"><h2>Where this comes from</h2><ul>${refs.map(s => `<li><a href="#${sid2hash(s.id)}">${esc(secLabel(s))}</a><br><span class="pg">${pdfLink(s.page)}</span></li>`).join("")}</ul></div>
-      ${related.length ? `<div class="card"><h2>Related answers</h2><ul>${related.map(x => `<li>${guideLink(x)}</li>`).join("")}</ul></div>` : ""}
+      <div class="card"><h2>Where this comes from</h2><ul role="list">${refs.map(s => `<li><a href="#${sid2hash(s.id)}">${esc(secLabel(s))}</a><br><span class="pg">${pdfLink(s.page)}</span></li>`).join("")}</ul></div>
+      ${related.length ? `<div class="card"><h2>Related answers</h2><ul role="list">${related.map(x => `<li>${guideLink(x)}</li>`).join("")}</ul></div>` : ""}
     </aside></div>`;
 }
 
@@ -466,7 +481,7 @@ function sectionView(s) {
       ${blocksHTML(s.blocks)}
       <nav class="pager" aria-label="Handbook sections">${prev ? `<a class="btn" href="#${sid2hash(prev.id)}">← ${esc(secLabel(prev))}</a>` : "<span></span>"}${next ? `<a class="btn" href="#${sid2hash(next.id)}">${esc(secLabel(next))} →</a>` : ""}</nav>
     </article><aside>
-      ${rel.length ? `<div class="card"><h2>Step-by-step answers</h2><ul>${rel.map(g => `<li>${guideLink(g)}</li>`).join("")}</ul></div>` : ""}
+      ${rel.length ? `<div class="card"><h2>Step-by-step answers</h2><ul role="list">${rel.map(g => `<li>${guideLink(g)}</li>`).join("")}</ul></div>` : ""}
       <div class="card"><h2>Not sure how this applies to you?</h2><p style="margin:0">Ask your supervisor or Human Resources. If you're represented by ATU Local 757, the union contract controls wherever it covers the subject.</p></div>
     </aside></div>`;
 }
@@ -475,27 +490,28 @@ function sectionView(s) {
 let hashMap = {};
 function show(focus) {
   const h = decodeURIComponent(location.hash.slice(1));
-  if (h.startsWith("g-") && GBY[h.slice(2)]) guideView(GBY[h.slice(2)]);
-  else if (h.startsWith("s-") && hashMap[h]) sectionView(hashMap[h]);
+  let home = false;
+  if (h.startsWith("g-") && GBY[h.slice(2)]) { guideView(GBY[h.slice(2)]); document.title = GBY[h.slice(2)].q + " – SETD Employee Help Center"; }
+  else if (h.startsWith("s-") && hashMap[h]) { sectionView(hashMap[h]); document.title = secLabel(hashMap[h]) + " – SETD Employee Help Center"; }
   else if (qIn.value.trim()) resultsView(qIn.value.trim());
-  else homeView();
+  else { homeView(); home = true; document.title = "SETD Employee Help Center"; }
+  routeBand.hidden = !home;
   if (focus) { const t = view.querySelector("h1") || view; t.focus({preventScroll: true}); view.scrollIntoView({block: "start"}); }
 }
 const clearHash = () => { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { location.hash = ""; } };
 let timer;
 qIn.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => { if (!G.length) return; clearHash(); show(false); }, 180); });
-$("#searchForm").addEventListener("submit", e => { e.preventDefault(); if (!G.length) return; clearHash(); show(true); });
-document.querySelectorAll(".try button").forEach(b => b.addEventListener("click", () => { qIn.value = b.textContent; clearHash(); show(true); }));
+$("#searchForm").addEventListener("submit", e => { e.preventDefault(); clearTimeout(timer); if (!G.length) return; clearHash(); show(true); });
+document.querySelectorAll(".try button").forEach(b => b.addEventListener("click", () => { clearTimeout(timer); qIn.value = b.textContent; clearHash(); show(true); }));
 $("#homeBtn").addEventListener("click", () => { qIn.value = ""; clearHash(); show(true); });
 view.addEventListener("click", e => {
   if (e.target.closest("[data-home]")) { qIn.value = ""; clearHash(); show(true); }
   else if (e.target.closest("[data-back]")) { clearHash(); show(true); }
 });
 window.addEventListener("hashchange", () => show(true));
-document.addEventListener("keydown", e => { if (e.key === "/" && document.activeElement !== qIn && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); qIn.focus(); } });
 
 // route stops + bus
-route.insertAdjacentHTML("beforeend", STOPS.map(([id, label, sub, u]) => `<a class="stop${u ? " urgent" : ""}" href="#g-${id}"><span class="dot"></span><span><b>${esc(label)}</b><small>${esc(sub)}</small></span></a>`).join(""));
+route.insertAdjacentHTML("beforeend", STOPS.map(([id, label, sub, u]) => `<a class="stop${u ? " urgent" : ""}" href="#g-${id}"><span class="dot" aria-hidden="true"></span><span><b>${u ? '<span class="sr">Urgent: </span>' : ""}${esc(label)}</b><small>${esc(sub)}</small></span></a>`).join(""));
 route.querySelectorAll(".stop").forEach((a, i) => {
   const go = () => route.style.setProperty("--bx", (100 / STOPS.length) * (i + .5) + "%");
   a.addEventListener("mouseenter", go); a.addEventListener("focus", go);
@@ -510,9 +526,10 @@ window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferr
 iBtn.addEventListener("click", async () => {
   if (deferred) { deferred.prompt(); try { await deferred.userChoice; } catch (e) {} deferred = null; return; }
   iPanel.hidden = !iPanel.hidden;
-  if (!iPanel.hidden) iPanel.scrollIntoView({block: "nearest"});
+  iBtn.setAttribute("aria-expanded", String(!iPanel.hidden));
+  if (!iPanel.hidden) { iPanel.scrollIntoView({block: "nearest"}); iPanel.focus({preventScroll: true}); }
 });
-$("#installClose").addEventListener("click", () => { iPanel.hidden = true; iBtn.focus(); });
+$("#installClose").addEventListener("click", () => { iPanel.hidden = true; iBtn.setAttribute("aria-expanded", "false"); iBtn.focus(); });
 window.addEventListener("appinstalled", () => { iBtn.hidden = true; iPanel.hidden = true; });
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
   window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
